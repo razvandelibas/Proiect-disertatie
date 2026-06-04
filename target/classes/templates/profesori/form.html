@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profesor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/css/app.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-dark px-3 px-md-4">
+    <span class="navbar-brand"><i class="bi bi-calendar2-week me-1"></i>AcademicHub</span>
+    <div class="d-flex align-items-center gap-2">
+        <a href="/admin/profesori" class="btn btn-outline-light btn-sm">Inapoi</a>
+        <a href="/logout" class="btn btn-light btn-sm"><i class="bi bi-box-arrow-right me-1"></i>logout</a>
+    </div>
+</nav>
+<div class="container mt-4" style="max-width: 540px;">
+    <div class="card">
+        <div class="card-body p-4">
+            <h4 class="mb-3">Date profesor</h4>
+            <form method="post" action="/admin/profesori">
+                <input type="hidden" name="id" th:value="${profesor.id}">
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" th:value="${profesor.user.email}" th:readonly="${profesor.id != null}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Nume</label>
+                    <input type="text" name="nume" class="form-control" th:value="${profesor.user.nume}" required>
+                </div>
+                <div class="mb-3" th:if="${profesor.id == null}">
+                    <label class="form-label">Parola</label>
+                    <input type="password" name="parola" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Departament</label>
+                    <input type="text" name="departament" class="form-control" th:value="${profesor.departament}" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Salveaza</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

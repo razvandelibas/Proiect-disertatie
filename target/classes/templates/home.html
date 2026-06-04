@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Acasa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark px-3">
+    <span class="navbar-brand">Management studenti</span>
+    <a href="/logout" class="btn btn-outline-light btn-sm">Iesire</a>
+</nav>
+<div class="container mt-4">
+    <h4>Bine ai venit, <span th:text="${user.nume}"></span></h4>
+    <p>Email: <span th:text="${user.email}"></span></p>
+    <p>Rol: <span th:text="${user.rol}"></span></p>
+    <div class="alert alert-success">Aplicatia functioneaza. Aceasta este pagina de test dupa autentificare.</div>
+</div>
+</body>
+</html>
